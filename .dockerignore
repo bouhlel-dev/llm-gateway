@@ -1,0 +1,13 @@
+.env
+.venv
+.pytest_cache
+.ruff_cache
+.git
+.gitignore
+__pycache__/
+**/__pycache__/
+*.pyc
+Dockerfile
+docker-compose.yml
+deploy/
+tests/

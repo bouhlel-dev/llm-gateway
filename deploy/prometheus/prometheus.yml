@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: llm-gateway
+    metrics_path: /metrics
+    static_configs:
+      - targets: [gateway:8000]
+        labels:
+          instance: container
+      # Present when running `uvicorn app.main:app --port 8011` on the host.
+      # 8000 is the uvicorn default but is occupied by a Django dev server on this machine.
+      - targets: [host.docker.internal:8011]
+        labels:
+          instance: host
